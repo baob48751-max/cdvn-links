@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CDVN Links</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .landing-page {
+      min-height: 100vh;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      z-index: 0;
+      transform: scale(1.15);
+    }
+
+    .landing-page::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .landing-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 600px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .avatar-container {
+      margin-bottom: 24px;
+      width: 200px;
+      height: 200px;
+    }
+
+    .avatar {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.5),
+                  0 0 60px rgba(255, 255, 255, 0.3),
+                  0 0 90px rgba(255, 255, 255, 0.2);
+      object-fit: cover;
+      animation: glow 2s ease-in-out infinite alternate;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .avatar:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes glow {
+      from {
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.5),
+                    0 0 60px rgba(255, 255, 255, 0.3),
+                    0 0 90px rgba(255, 255, 255, 0.2);
+      }
+      to {
+        box-shadow: 0 0 40px rgba(255, 255, 255, 0.7),
+                    0 0 80px rgba(255, 255, 255, 0.5),
+                    0 0 120px rgba(255, 255, 255, 0.3);
+      }
+    }
+
+    .welcome-text {
+      color: #000000;
+      font-size: 28px;
+      margin-bottom: 32px;
+      font-weight: 700;
+      text-shadow: 0 0 15px rgba(0, 0, 0, 0.7),
+                   0 0 30px rgba(0, 0, 0, 0.5);
+      letter-spacing: 1px;
+      transition: transform 0.1s ease;
+    }
+
+    .welcome-text.pulse {
+      animation: pulse-beat 0.5s ease-in-out;
+    }
+
+    @keyframes pulse-beat {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .button-container {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      border-radius: 50px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .shop-btn {
+      background: linear-gradient(135deg, #0068ff 0%, #00a8ff 50%, #00d4ff 100%);
+      color: #000000;
+      box-shadow: 0 0 20px rgba(0, 104, 255, 0.6),
+                  0 0 40px rgba(0, 168, 255, 0.4),
+                  0 4px 15px rgba(0, 104, 255, 0.4);
+      text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .shop-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 0 30px rgba(0, 104, 255, 0.8),
+                  0 0 60px rgba(0, 168, 255, 0.6),
+                  0 8px 25px rgba(0, 104, 255, 0.6);
+    }
+
+    .discord-btn {
+      background: linear-gradient(135deg, #0068ff 0%, #00a8ff 50%, #00d4ff 100%);
+      color: #000000;
+      box-shadow: 0 0 20px rgba(0, 104, 255, 0.6),
+                  0 0 40px rgba(0, 168, 255, 0.4),
+                  0 4px 15px rgba(0, 104, 255, 0.4);
+      text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .discord-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 0 30px rgba(0, 104, 255, 0.8),
+                  0 0 60px rgba(0, 168, 255, 0.6),
+                  0 8px 25px rgba(0, 104, 255, 0.6);
+    }
+
+    .zalo-btn {
+      background: linear-gradient(135deg, #0068ff 0%, #00a8ff 50%, #00d4ff 100%);
+      color: #000000;
+      box-shadow: 0 0 20px rgba(0, 104, 255, 0.6),
+                  0 0 40px rgba(0, 168, 255, 0.4),
+                  0 4px 15px rgba(0, 104, 255, 0.4);
+      text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .zalo-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 0 30px rgba(0, 104, 255, 0.8),
+                  0 0 60px rgba(0, 168, 255, 0.6),
+                  0 8px 25px rgba(0, 104, 255, 0.6);
+    }
+
+    .powered-by {
+      color: #6b7280;
+      font-size: 14px;
+      margin-top: 48px;
+      font-weight: 400;
+    }
+
+    @media (max-width: 480px) {
+      .avatar-container {
+        width: 150px;
+        height: 150px;
+      }
+
+      .avatar {
+        width: 150px;
+        height: 150px;
+      }
+
+      .welcome-text {
+        font-size: 22px;
+      }
+
+      .btn {
+        padding: 14px 28px;
+        font-size: 15px;
+      }
+
+      .video-background {
+        object-position: center center;
+        object-fit: cover;
+        transform: scale(1.2);
+      }
+
+      .landing-page::before {
+        background: rgba(0, 0, 0, 0.5);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="landing-page">
+    <video class="video-background" autoplay loop muted playsinline>
+      <source src="background.mp4" type="video/mp4" />
+    </video>
+    <div class="landing-container">
+      <div class="avatar-container">
+        <img
+          src="avatar.jpg"
+          alt="Avatar"
+          class="avatar"
+        />
+      </div>
+
+      <p class="welcome-text">
+        Chọn 1 mục bạn cần
+      </p>
+
+      <div class="button-container">
+        <a
+          href="https://cdvn.top/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn shop-btn"
+        >
+          🛒 Shop
+        </a>
+      </div>
+
+      <div class="button-container">
+        <a
+          href="https://discord.gg/Jd8Ubfcaj"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn discord-btn"
+        >
+          💬 Discord
+        </a>
+      </div>
+
+      <div class="button-container">
+        <a
+          href="https://zaloapp.com/qr/p/bjl3oz90y2hv?src=qr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn zalo-btn"
+        >
+          📞 Hỗ trợ khách hàng
+        </a>
+      </div>
+
+      <p class="powered-by">
+        Powered by Netlify
+      </p>
+    </div>
+  </div>
+</body>
+</html>
